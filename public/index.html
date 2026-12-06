@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scam Shield</title>
+<meta name="description" content="Paste a suspicious message, email or link. Scam Shield explains the red flags and what to do next.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="w">
+<header>
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Scam Shield</div>
+ <nav role="tablist"><button role="tab" aria-selected="true" data-t="check">Check</button><button role="tab" aria-selected="false" data-t="practice">Practice</button><button role="tab" aria-selected="false" data-t="help">It happened</button><button role="tab" aria-selected="false" data-t="history">History</button></nav>
+</header>
+
+<section id="check">
+ <div class="hero"><h1>Paste anything that feels off.</h1><p>Messages, emails, links, even full email headers. Scam Shield shows what’s risky, why, and what to do next. Everything is analysed on your device.</p></div>
+ <div class="box">
+  <textarea id="in" placeholder="Paste an SMS, WhatsApp message, email, or link…" aria-label="Content to check"></textarea>
+  <div class="bar"><div class="chips" id="samples"></div><div class="row" style="margin:0"><button class="btn g" id="clr">Clear</button><button class="btn" id="go">Check it</button></div></div>
+ </div>
+ <div id="res" aria-live="polite"></div>
+ 
+</section>
+
+<section id="practice" hidden></section>
+<section id="help" hidden></section>
+<section id="history" hidden><div class="hero"><h1>Your recent checks.</h1><p>Saved only on this device. Tap one to run it again.</p></div><div class="hs" id="hist"></div></section>
+<p class="foot">Scam Shield estimates risk from patterns. It can miss new scams and can flag real messages, so when money or identity is involved, confirm through the official app or number.</p>
+</div>
+
+<button class="fab" id="fab" aria-expanded="false">Ask Shield</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Ask Scam Shield"><div class="ch"><b>Ask Shield</b><span id="cmode">Smart guide</span></div><div class="cm" id="cm" aria-live="polite"></div><div class="cs" id="cs"></div><form class="cf" id="cf"><input id="ci" autocomplete="off" placeholder="Ask about a scam or what to do…" aria-label="Your question" maxlength="1000"><button class="btn" id="cb">Send</button></form></div>
+<script src="app.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>
